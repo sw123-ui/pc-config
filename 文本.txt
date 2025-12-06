@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>电脑主机配置推荐</title>
+<style>
+    body { font-family: Arial; padding: 20px; background: #f7f7f7; }
+    .card { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin-top: 20px; }
+    .price { font-size: 26px; font-weight: bold; color: #333; }
+    .config { margin-top: 15px; line-height: 1.8; }
+</style>
+</head>
+<body>
+
+<h2>🖥️ 台式电脑主机配置推荐系统</h2>
+<p>拖动滑块，按预算自动推荐配置</p>
+
+预算：<span id="priceTxt" class="price">1000</span> 元
+<br><br>
+<input id="priceRange" type="range" min="1000" max="20000" value="1000" step="500" style="width:100%;">
+
+<div class="card">
+    <h3>💡 推荐配置</h3>
+    <div id="result" class="config">请选择预算</div>
+</div>
+
+<script>
+const priceTxt = document.getElementById("priceTxt");
+const resultBox = document.getElementById("result");
+const slider = document.getElementById("priceRange");
+
+slider.oninput = function() {
+    const money = Number(this.value);
+    priceTxt.innerText = money;
+
+    let config = "";
+
+    if (money <= 1500) {
+        config = `
+            CPU：Intel i3 / AMD 3000G<br>
+            显卡：核显（适合办公）<br>
+            内存：8GB<br>
+            SSD：256GB<br>
+            主机适用：办公、上网课、轻度使用
+        `;
+    } else if (money <= 3000) {
+        config = `
+            CPU：Intel i5 / AMD R5 3600<br>
+            显卡：GTX 1050Ti / RX 570<br>
+            内存：16GB<br>
+            SSD：512GB<br>
+            主机适用：网游、中度剪辑
+        `;
+    } else if (money <= 5000) {
+        config = `
+            CPU：Intel i5 12代 / AMD R5 5600<br>
+            显卡：GTX 1660S / RTX 3050<br>
+            内存：16GB<br>
+            SSD：1TB NVMe<br>
+            主机适用：大部分游戏、直播
+        `;
+    } else if (money <= 8000) {
+        config = `
+            CPU：i7 12代 / AMD R7 5800X<br>
+            显卡：RTX 3060 / 4060<br>
+            内存：32GB<br>
+            SSD：1TB NVMe<br>
+            主机适用：3A游戏、中等剪辑
+        `;
+    } else if (money <= 12000) {
+        config = `
+            CPU：i7 13代 / AMD R7 7800X3D<br>
+            显卡：RTX 4070 Super<br>
+            内存：32GB<br>
+            SSD：1TB NVMe<br>
+            主机适用：游戏主播、专业剪辑
+        `;
+    } else {
+        config = `
+            CPU：i9 / AMD R9 7900X<br>
+            显卡：RTX 4080 / 4090<br>
+            内存：64GB<br>
+            SSD：2TB NVMe<br>
+            主机适用：4K剪辑、3D渲染、顶级游戏
+        `;
+    }
+
+    resultBox.innerHTML = config;
+}
+</script>
+
+</body>
+</html>
